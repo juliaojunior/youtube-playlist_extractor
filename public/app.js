@@ -160,7 +160,7 @@ function copyAllLinks() {
   const filteredUrls = allVideos
     .filter(v => v.title.toLowerCase().includes(searchTerm))
     .map(v => v.url)
-    .join('\\n');
+    .join('\n');
 
   if (!filteredUrls) return;
 
@@ -187,17 +187,17 @@ function exportCSV() {
   
   if (filtered.length === 0) return;
 
-  const header = 'URL,Título,Duração\\n';
+  const header = 'URL,Título,Duração\n';
   const csvContent = filtered.map(v => {
     const titleClean = v.title.replace(/"/g, '""');
-    return \`\${v.url},"\${titleClean}",\${v.duration}\`;
-  }).join('\\n');
+    return `${v.url},"${titleClean}",${v.duration}`;
+  }).join('\n');
 
-  const blob = new Blob(["\\ufeff" + header + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(["\ufeff" + header + csvContent], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement("a");
   const url = URL.createObjectURL(blob);
   link.setAttribute("href", url);
-  link.setAttribute("download", \`playlist_export_\${new Date().getTime()}.csv\`);
+  link.setAttribute("download", `playlist_export_${new Date().getTime()}.csv`);
   link.style.visibility = 'hidden';
   document.body.appendChild(link);
   link.click();
