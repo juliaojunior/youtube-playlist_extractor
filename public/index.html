@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Playlist Extractor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">YouTube Playlist Extractor</h1>
+          <span class="brand-tag">SERVERLESS VERCEL</span>
+        </div>
+      </div>
+      <div class="header-badge">v1.0.0</div>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <!-- App Main Column -->
+    <main class="app">
+      <div id="errorBanner" class="error-banner hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <p id="errorText">Erro desconhecido.</p>
+      </div>
+
+      <!-- Playlist Input Section -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2>Playlist URL ou ID</h2>
+        </div>
+        <div class="input-wrapper">
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <input type="text" id="playlistInput" placeholder="Ex: https://www.youtube.com/playlist?list=PLxxxxx ou PLxxxxx" autocomplete="off" spellcheck="false">
+        </div>
+      </section>
+
+      <!-- Extraction Action -->
+      <div class="action-area">
+        <button id="extractBtn" class="btn-extract">
+          Extrair Vídeos da Playlist
+        </button>
+      </div>
+
+      <!-- Results Area (Hidden initially) -->
+      <div id="resultsArea" class="results-area hidden">
+        <!-- Stats -->
+        <div class="stats-area">
+          <div class="stat-card">
+            <span id="statTotal" class="stat-value">0</span>
+            <span class="stat-label">Vídeos</span>
+          </div>
+          <div class="stat-card">
+            <span id="statFiltered" class="stat-value">0</span>
+            <span class="stat-label">Listados</span>
+          </div>
+          <div class="stat-card" style="grid-column: span 3;">
+            <span id="statPlaylistName" class="stat-value" style="font-size: 16px;">Nome da Playlist</span>
+            <span class="stat-label">Playlist</span>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="results-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Filtrar por título..." autocomplete="off">
+          </div>
+          <div class="toolbar-actions">
+            <button id="copyAllBtn" class="btn-tool" title="Copiar todos os links visíveis">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copiar Links
+            </button>
+            <button id="exportCsvBtn" class="btn-tool" title="Exportar lista atual para CSV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Video List -->
+        <div id="videoList" class="video-list"></div>
+        <div id="listFooter" class="list-footer hidden"></div>
+      </div>
+    </main>
+
+    <!-- Guide Panel Column -->
+    <aside class="guide-panel">
+      <div class="guide-card">
+        <div class="guide-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          <h3>Como usar</h3>
+        </div>
+        
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="guide-step-num">1</div>
+            <div class="guide-step-content">
+              <strong>Informe a Playlist</strong>
+              <p>Copie o endereço da playlist do YouTube e cole no campo. Você pode usar a URL completa ou apenas o ID (ex: <code>PLxxxxx</code>).</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">2</div>
+            <div class="guide-step-content">
+              <strong>Extraia os Vídeos</strong>
+              <p>A ferramenta irá buscar automaticamente todos os vídeos pertencentes à playlist. O tempo depende da quantidade de vídeos.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">3</div>
+            <div class="guide-step-content">
+              <strong>Gerencie os Links</strong>
+              <p>Após a extração, você pode filtrar por título, copiar todos os links de uma vez ou exportar a lista em CSV.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-divider"></div>
+
+        <div class="guide-tips">
+          <div class="guide-tips-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Dicas Úteis</span>
+          </div>
+          <ul class="guide-tips-list">
+            <li>Clique no título para abrir o vídeo.</li>
+            <li>O CSV abre perfeitamente no Excel.</li>
+            <li>Filtre os títulos rapidamente.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <p>YouTube Playlist Extractor • Desenvolvido para Vercel</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

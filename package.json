@@ -1,0 +1,12 @@
+{
+  "name": "yt-playlist-extractor",
+  "version": "1.0.0",
+  "description": "Extrai links de vídeos de uma playlist do YouTube",
+  "main": "api/extract.js",
+  "scripts": {
+    "start": "node api/extract.js"
+  },
+  "dependencies": {},
+  "author": "Cícero Julião da Silva Junior",
+  "license": "MIT"
+}
